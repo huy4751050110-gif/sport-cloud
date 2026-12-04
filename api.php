@@ -1,6 +1,7 @@
 <?php
 // API Sport Cloud. Gọi dạng: api.php?action=<tên>
-// Khách hàng: courts, availability, book, my_bookings, cancel
+// Chung:      register, login, logout, me, courts
+// Khách hàng: availability, book, my_bookings, cancel
 // Lễ tân:     day, book (counter=true), checkin, cancel
 // Quản lý:    stats, court_save, court_delete (cộng thêm quyền của lễ tân)
 require __DIR__ . '/config.php';
@@ -42,11 +43,54 @@ $pdo = db();
 try {
     switch ($action) {
 
-        // ---------- Đăng nhập (lễ tân, quản lý) ----------
+        // ---------- Đăng ký (Khách hàng) ----------
+        case 'register':
+            $b = body();
+            $ho_ten = trim($b['ho_ten'] ?? '');
+            $sdt    = trim($b['sdt'] ?? '');
+            $tk     = trim($b['username'] ?? '');
+            $mk     = $b['password'] ?? '';
+
+            if ($ho_ten === '' || $tk === '' || strlen($mk) < 6) {
+                out(['error' => 'Vui lòng nhập đủ họ tên, tên đăng nhập và mật khẩu tối thiểu 6 ký tự.'], 422);
+            }
+            if (!preg_match('/^\d{9,11}$/', $sdt)) {
+                out(['error' => 'Số điện thoại gồm 9 đến 11 chữ số.'], 422);
+            }
+
+            $chk = $pdo->prepare("SELECT COUNT(*) FROM tai_khoan WHERE ten_dang_nhap = ?");
+            $chk->execute([$tk]);
+            if ((int)$chk->fetchColumn() > 0) {
+                out(['error' => 'Tên đăng nhập đã được sử dụng.'], 409);
+            }
+
+            $pdo->beginTransaction();
+            try {
+                $pdo->prepare("INSERT INTO nguoi_dung (ho_ten, so_dien_thoai, vai_tro) VALUES (?, ?, 'KhachHang')")
+                    ->execute([$ho_ten, $sdt]);
+                $uid = (int)$pdo->lastInsertId();
+
+                $pdo->prepare("INSERT INTO tai_khoan (id_nguoi_dung, ten_dang_nhap, mat_khau_hash) VALUES (?, ?, ?)")
+                    ->execute([$uid, $tk, password_hash($mk, PASSWORD_DEFAULT)]);
+                $pdo->commit();
+
+                session_regenerate_id(true);
+                $_SESSION['uid']   = $uid;
+                $_SESSION['role']  = 'KhachHang';
+                $_SESSION['name']  = $ho_ten;
+                $_SESSION['phone'] = $sdt;
+
+                out(['ho_ten' => $ho_ten, 'sdt' => $sdt, 'vai_tro' => 'KhachHang'], 201);
+            } catch (Throwable $e) {
+                $pdo->rollBack();
+                throw $e;
+            }
+
+        // ---------- Đăng nhập (Khách hàng, Lễ tân, Quản lý) ----------
         case 'login':
             $b = body();
             $st = $pdo->prepare(
-                "SELECT n.id, n.ho_ten, n.vai_tro, t.mat_khau_hash
+                "SELECT n.id, n.ho_ten, n.so_dien_thoai, n.vai_tro, t.mat_khau_hash
                  FROM tai_khoan t JOIN nguoi_dung n ON n.id = t.id_nguoi_dung
                  WHERE t.ten_dang_nhap = ?"
             );
@@ -56,9 +100,15 @@ try {
                 out(['error' => 'Sai tên đăng nhập hoặc mật khẩu.'], 401);
             }
             session_regenerate_id(true);
-            $_SESSION['uid']  = (int)$u['id'];
-            $_SESSION['role'] = $u['vai_tro'];
-            out(['ho_ten' => $u['ho_ten'], 'vai_tro' => $u['vai_tro']]);
+            $_SESSION['uid']   = (int)$u['id'];
+            $_SESSION['role']  = $u['vai_tro'];
+            $_SESSION['name']  = $u['ho_ten'];
+            $_SESSION['phone'] = $u['so_dien_thoai'] ?? '';
+            out([
+                'ho_ten'  => $u['ho_ten'],
+                'sdt'     => $u['so_dien_thoai'] ?? '',
+                'vai_tro' => $u['vai_tro']
+            ]);
 
         case 'logout':
             $_SESSION = [];
@@ -66,7 +116,21 @@ try {
             out(['ok' => true]);
 
         case 'me':
-            out(['vai_tro' => $_SESSION['role'] ?? null]);
+            if (!empty($_SESSION['uid'])) {
+                $st = $pdo->prepare("SELECT ho_ten, so_dien_thoai, vai_tro FROM nguoi_dung WHERE id = ?");
+                $st->execute([$_SESSION['uid']]);
+                $u = $st->fetch();
+                if ($u) {
+                    $_SESSION['role']  = $u['vai_tro'];
+                    $_SESSION['name']  = $u['ho_ten'];
+                    $_SESSION['phone'] = $u['so_dien_thoai'] ?? '';
+                }
+            }
+            out([
+                'ho_ten'  => $_SESSION['name'] ?? null,
+                'sdt'     => $_SESSION['phone'] ?? '',
+                'vai_tro' => $_SESSION['role'] ?? null
+            ]);
 
         // ---------- Khách hàng ----------
         case 'courts':
@@ -76,12 +140,12 @@ try {
                  FROM san_bai s JOIN loai_san l ON l.id = s.id_loai_san ORDER BY s.id"
             )->fetchAll());
 
-        case 'availability': // các giờ đã bị đặt của 1 sân trong 1 ngày
+        case 'availability':
             $st = $pdo->prepare("SELECT gio FROM chi_tiet_dat WHERE id_san = ? AND ngay = ? AND hieu_luc = 1");
             $st->execute([(int)($_GET['cid'] ?? 0), $_GET['date'] ?? '']);
             out(array_map('intval', array_column($st->fetchAll(), 'gio')));
 
-        case 'book': // khách đặt online, hoặc lễ tân đặt tại quầy (counter = true)
+        case 'book':
             $b = body();
             $counter = !empty($b['counter']);
             if ($counter) need(['LeTan', 'QuanLy']);
@@ -124,7 +188,7 @@ try {
                 $tong = 0;
                 foreach ($gios as $g) {
                     $dg = gia($san, $g);
-                    $ins->execute([$id_don, $cid, $ngay, $g, $dg]); // trùng giờ sẽ ném lỗi 23000
+                    $ins->execute([$id_don, $cid, $ngay, $g, $dg]);
                     $tong += $dg;
                 }
                 $pdo->commit();
@@ -150,7 +214,7 @@ try {
             $st->execute([$sdt]);
             out($st->fetchAll());
 
-        case 'cancel': // body: {id, phone?}. Khách phải gửi đúng số điện thoại của đơn.
+        case 'cancel':
             $b = body();
             $st = $pdo->prepare(
                 "SELECT c.id, c.ngay, c.gio, c.trang_thai, d.sdt_khach
@@ -168,7 +232,7 @@ try {
             out(['ok' => true]);
 
         // ---------- Lễ tân ----------
-        case 'day': // ma trận lịch đặt của 1 ngày
+        case 'day':
             need(['LeTan', 'QuanLy']);
             $ngay = $_GET['date'] ?? '';
             if (!ngay_hop_le($ngay)) out(['error' => 'Ngày không hợp lệ.'], 422);
@@ -181,7 +245,7 @@ try {
             $st->execute([$ngay]);
             out($st->fetchAll());
 
-        case 'checkin': // body: {id}
+        case 'checkin':
             need(['LeTan', 'QuanLy']);
             $b = body();
             $st = $pdo->prepare(
@@ -211,7 +275,7 @@ try {
                 'theo_san'   => $theo_san,
             ]);
 
-        case 'court_save': // thêm (không có id) hoặc sửa (có id)
+        case 'court_save':
             need(['QuanLy']);
             $b = body();
             $ten = trim($b['ten'] ?? '');
@@ -230,7 +294,7 @@ try {
                 ->execute([$ten, $loai, $g1, $g2, $tt]);
             out(['id' => (int)$pdo->lastInsertId()], 201);
 
-        case 'court_delete': // body: {id}
+        case 'court_delete':
             need(['QuanLy']);
             $id = (int)(body()['id'] ?? 0);
             $st = $pdo->prepare("SELECT COUNT(*) FROM chi_tiet_dat WHERE id_san = ?");

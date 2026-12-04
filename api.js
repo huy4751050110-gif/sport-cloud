@@ -10,7 +10,10 @@ async function api(action, { method = 'GET', params = {}, data } = {}) {
     headers: data ? { 'Content-Type': 'application/json' } : {},
     body: data ? JSON.stringify(data) : undefined,
   });
-  const json = await res.json().catch(() => ({}));
+  const text = await res.text();
+  let json;
+  try { json = JSON.parse(text); }
+  catch { throw new Error('Máy chủ trả về dữ liệu không hợp lệ (thường do lỗi PHP hoặc MySQL). Mở api.php?action=' + action + ' trên trình duyệt để xem lỗi chi tiết.'); }
   if (!res.ok) throw new Error(json.error || 'Có lỗi xảy ra.');
   return json;
 }
