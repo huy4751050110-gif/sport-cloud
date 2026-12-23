@@ -1,0 +1,17 @@
+{
+  "name": "sport-cloud",
+  "version": "1.0.0",
+  "description": "Sport Cloud - Nền tảng quản lý và đặt lịch sân thể thao trực tuyến (Nhóm 5)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

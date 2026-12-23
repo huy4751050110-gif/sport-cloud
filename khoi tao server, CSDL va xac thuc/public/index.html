@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <title>Sport Cloud — Nền tảng đặt lịch & quản lý sân thể thao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/views.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar" id="topbar"></header>
+    <main class="main-wrap" id="main-content" tabindex="-1">
+      <div class="container">
+        <div class="skeleton-stack" role="status" aria-busy="true" aria-label="Đang tải Sport Cloud">
+          <div class="skeleton-bar lg"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="app-footer" id="app-footer">
+      <div class="container footer-inner">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="footer-brand-dot"></span>
+          <span><strong>Sport Cloud</strong> — Nhóm 5, Khoa CNTT, Trường Đại học Quy Nhơn.</span>
+        </div>
+        <span class="footer-note">Đặt sân nhanh, giữ ca thời gian thực, không lo trùng lịch.</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modal-root" aria-live="polite"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <div id="print-root" class="print-only" aria-hidden="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

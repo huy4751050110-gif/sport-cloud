@@ -1,0 +1,121 @@
+:root {
+  /* Luminous Athletic Light Palette */
+  --bg-page: #f6f9f8;
+  --bg-mesh: radial-gradient(900px 420px at 12% -5%, rgba(16, 185, 129, 0.11), transparent 60%),
+             radial-gradient(760px 380px at 90% -10%, rgba(245, 158, 11, 0.09), transparent 58%);
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eff4f2;
+  --bg-hover: #f3f8f5;
+  --bg-header-glass: rgba(255, 255, 255, 0.86);
+  --bg-header-deep: #06281e;
+
+  --text-primary: #0d1f18;
+  --text-secondary: #475e54;
+  --text-muted: #6d8379;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #b6d3c6;
+
+  /* Vibrant Athletic Emerald & Championship Amber */
+  --brand-emerald: #059669;
+  --brand-emerald-bright: #10b981;
+  --brand-emerald-hover: #047857;
+  --brand-emerald-soft: #e6f9f1;
+  --brand-emerald-border: #a7e8cd;
+  --brand-emerald-grad: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  --brand-emerald-glow: 0 8px 22px -4px rgba(5, 150, 105, 0.38);
+
+  --brand-gold: #f59e0b;
+  --brand-gold-hover: #d97706;
+  --brand-gold-soft: #fef5dc;
+  --brand-gold-text: #92400e;
+  --brand-gold-grad: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+
+  --status-info-bg: #e8f3ff;
+  --status-info-text: #0369a1;
+  --status-info-border: #bae0ff;
+
+  --status-warn-bg: #fff3e6;
+  --status-warn-text: #b45309;
+  --status-warn-border: #fcd5a7;
+
+  --status-danger-bg: #fef0f0;
+  --status-danger-text: #be123c;
+  --status-danger-border: #fecdd3;
+
+  --border-default: #e2eae6;
+  --border-strong: #c8d7d0;
+  --pill-rail-bg: #eaf0ed;
+
+  /* Spacing scale */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+
+  /* Modern Soft Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Layered Soft Shadows */
+  --shadow-xs: 0 1px 2px rgba(6, 40, 30, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(6, 40, 30, 0.06), 0 1px 2px rgba(6, 40, 30, 0.04);
+  --shadow-md: 0 12px 28px -6px rgba(6, 40, 30, 0.1), 0 4px 10px -2px rgba(6, 40, 30, 0.05);
+  --shadow-lg: 0 24px 56px -12px rgba(4, 24, 18, 0.28);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-max: 1240px;
+}
+
+/* Midnight Stadium Dark Theme */
+[data-theme="dark"] {
+  --bg-page: #07130f;
+  --bg-mesh: radial-gradient(920px 440px at 14% -8%, rgba(16, 185, 129, 0.16), transparent 62%),
+             radial-gradient(760px 400px at 88% -8%, rgba(245, 158, 11, 0.11), transparent 60%);
+  --bg-surface: #0d1f19;
+  --bg-elevated: #122921;
+  --bg-subtle: #132820;
+  --bg-hover: #173127;
+  --bg-header-glass: rgba(9, 23, 18, 0.86);
+
+  --text-primary: #f0f8f4;
+  --text-secondary: #a7c2b6;
+  --text-muted: #769688;
+
+  --brand-emerald-soft: rgba(16, 185, 129, 0.16);
+  --brand-emerald-border: rgba(52, 211, 153, 0.36);
+
+  --brand-gold-soft: rgba(245, 158, 11, 0.16);
+  --brand-gold-text: #fcd34d;
+
+  --status-info-bg: rgba(56, 189, 248, 0.14);
+  --status-info-text: #7dd3fc;
+  --status-info-border: rgba(56, 189, 248, 0.32);
+
+  --status-warn-bg: rgba(251, 146, 60, 0.15);
+  --status-warn-text: #fdba74;
+  --status-warn-border: rgba(251, 146, 60, 0.32);
+
+  --status-danger-bg: rgba(244, 63, 94, 0.15);
+  --status-danger-text: #fda4af;
+  --status-danger-border: rgba(244, 63, 94, 0.34);
+
+  --border-default: #1c362c;
+  --border-strong: #294b3e;
+  --pill-rail-bg: #0f241d;
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.65);
+}
