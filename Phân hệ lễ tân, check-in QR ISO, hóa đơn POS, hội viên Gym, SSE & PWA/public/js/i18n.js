@@ -1,0 +1,198 @@
+// Lightweight VI / EN i18n dictionary with localStorage persistence
+
+const DICT = {
+  vi: {
+    'nav.sub.customer': 'Đặt sân thể thao trực tuyến',
+    'nav.sub.staff': 'Trung tâm lễ tân & Check-in',
+    'nav.sub.manager': 'Bảng điều khiển quản trị',
+    'nav.tab.book': 'Đặt sân',
+    'nav.tab.staff': 'Lễ tân',
+    'nav.tab.staffLogin': 'Nhân viên',
+    'nav.tab.manager': 'Quản lý',
+    'nav.search': 'Tìm nhanh',
+    'nav.register': 'Đăng ký',
+    'nav.login': 'Đăng nhập',
+    'nav.logout': 'Đăng xuất',
+    'nav.install': 'Cài ứng dụng',
+    'nav.live': 'Trực tuyến',
+    'nav.offline': 'Ngoại tuyến',
+    'footer.customer': 'Đặt sân nhanh, giữ ca 5 phút, đồng bộ thời gian thực.',
+    'footer.staff': 'Khu vực dành cho nhân viên lễ tân. Hãy đăng xuất khi rời quầy.',
+    'footer.manager': 'Khu vực quản trị tổ hợp thể thao Sport Cloud.',
+    'cust.tab.book': 'Đặt sân',
+    'cust.tab.gym': 'Gói tập Gym & Hội viên',
+    'cust.tab.history': 'Lịch của tôi',
+    'cust.tab.invoices': 'Hóa đơn giao dịch',
+    'cust.hero.title1': 'Đặt sân thể thao chuẩn thi đấu',
+    'cust.hero.title2': 'chỉ trong 30 giây',
+    'cust.hero.desc': 'Bóng đá 5v5/7v7, Cầu lông thảm Yonex, Pickleball có mái che và Phòng Gym Pro. Tự động giữ ca 5 phút, đặt lặp hằng tuần, chia tiền nhóm bằng QR.',
+    'cust.hero.reviews': 'đánh giá thực tế',
+    'cust.hero.hold': 'Khóa ca chống trùng',
+    'cust.hero.member': 'Tự động cho Hội viên Gym',
+    'cust.hero.vouchers': 'Mã ưu đãi đang mở',
+    'cust.hero.copyHint': 'Nhấn để sao chép',
+    'cust.copy': 'Sao chép',
+    'cust.filter.date': 'Ngày chơi',
+    'cust.filter.search': 'Tìm tên sân, khu vực, tiện ích',
+    'cust.filter.price': 'Khoảng giá giờ thường',
+    'cust.filter.allPrices': 'Tất cả mức giá',
+    'cust.filter.favOnly': 'Yêu thích',
+    'cust.card.freeSlots': 'ca trống',
+    'cust.card.nearest': 'Gần nhất',
+    'cust.card.detail': 'Chi tiết',
+    'cust.card.viewSlots': 'Xem khung giờ trống',
+    'cust.card.viewing': 'Đang xem lịch',
+    'cust.card.recurring': 'Đặt cố định tuần',
+    'cust.loadMore': 'Tải thêm dữ liệu',
+    'cust.splitBtn': 'Chia tiền nhóm',
+    'cust.toast.slotTaken': 'Ca vừa được người khác giữ/đặt — sơ đồ đã cập nhật thời gian thực!',
+    'staff.tab.matrix': 'Ma trận lịch sân',
+    'staff.tab.bookings': 'Duyệt & Quản lý đơn',
+    'staff.tab.checkin': 'Check-in QR & Thẻ Gym',
+    'staff.tab.pos': 'Hóa đơn dịch vụ (POS)',
+    'staff.hud.pending': 'Đơn chờ duyệt',
+    'staff.hud.inUse': 'Sân đang sử dụng',
+    'staff.hud.confirmed': 'Lịch xác nhận hôm nay',
+    'staff.hud.revenue': 'Doanh thu hôm nay',
+    'staff.mx.day': 'Xem theo ngày',
+    'staff.mx.week': 'Xem theo tuần',
+    'staff.today': 'Hôm nay',
+    'staff.refresh': 'Làm mới',
+    'mgr.tab.overview': 'Doanh thu & Dự báo',
+    'mgr.tab.courts': 'Sân bãi, Giá & Gói Gym',
+    'mgr.tab.services': 'Dịch vụ & Kho',
+    'mgr.tab.staff': 'Nhân viên & Phân ca tuần',
+    'mgr.tab.members': 'Hội viên Gym',
+    'mgr.tab.ops': 'Ưu đãi & Nhật ký',
+    'mgr.filter.from': 'Từ ngày',
+    'mgr.filter.to': 'Đến ngày',
+    'mgr.filter.source': 'Nguồn thu',
+    'mgr.filter.sport': 'Loại sân',
+    'mgr.filter.view': 'Xem báo cáo',
+    'mgr.kpi.rev': 'Tổng doanh thu thực thu',
+    'mgr.kpi.forecast7d': 'Dự báo 7 ngày tới',
+    'mgr.kpi.bookings': 'Lượt đặt sân',
+    'mgr.kpi.occToday': 'Lấp đầy sân hôm nay',
+    'mgr.kpi.members': 'Hội viên Gym hoạt động',
+    'mgr.chart.daily': 'Doanh thu theo ngày & Dự báo 7 ngày tới',
+    'mgr.chart.donut': 'Cơ cấu nguồn thu',
+    'mgr.chart.hm2d': 'Bản đồ nhiệt đặt sân 2 chiều: Thứ trong tuần × Khung giờ (06h – 21h)',
+    'mgr.shift.title': 'Bảng phân ca tuần thông minh (Kéo - Thả)',
+    'mgr.shift.prev': '← Tuần trước',
+    'mgr.shift.curr': 'Tuần này',
+    'mgr.shift.next': 'Tuần sau →',
+  },
+  en: {
+    'nav.sub.customer': 'Online Sports Venue Booking',
+    'nav.sub.staff': 'Front Desk & QR Check-in',
+    'nav.sub.manager': 'Executive Operations Cockpit',
+    'nav.tab.book': 'Book Court',
+    'nav.tab.staff': 'Front Desk',
+    'nav.tab.staffLogin': 'Staff Portal',
+    'nav.tab.manager': 'Manager',
+    'nav.search': 'Quick Find',
+    'nav.register': 'Sign Up',
+    'nav.login': 'Sign In',
+    'nav.logout': 'Sign Out',
+    'nav.install': 'Install App',
+    'nav.live': 'Realtime',
+    'nav.offline': 'Offline',
+    'footer.customer': 'Instant court booking, 5-min atomic slot lock, live sync.',
+    'footer.staff': 'Front desk portal. Please sign out before leaving counter.',
+    'footer.manager': 'Sport Cloud executive administration suite.',
+    'cust.tab.book': 'Book Courts',
+    'cust.tab.gym': 'Gym & Membership',
+    'cust.tab.history': 'My Bookings',
+    'cust.tab.invoices': 'Invoices',
+    'cust.hero.title1': 'Book tournament-grade courts',
+    'cust.hero.title2': 'in 30 seconds',
+    'cust.hero.desc': '5v5/7v7 Football, Yonex Badminton, Covered Pickleball & Pro Gym. 5-minute anti-collision lock, weekly recurring slots & instant QR team bill-splitting.',
+    'cust.hero.reviews': 'verified reviews',
+    'cust.hero.hold': 'Atomic slot hold',
+    'cust.hero.member': 'Auto Gym Member perk',
+    'cust.hero.vouchers': 'Active Promo Vouchers',
+    'cust.hero.copyHint': 'Click to copy',
+    'cust.copy': 'Copy',
+    'cust.filter.date': 'Play Date',
+    'cust.filter.search': 'Search court, zone, amenities',
+    'cust.filter.price': 'Regular Hour Price',
+    'cust.filter.allPrices': 'All prices',
+    'cust.filter.favOnly': 'Favorites',
+    'cust.card.freeSlots': 'free slots',
+    'cust.card.nearest': 'Next free',
+    'cust.card.detail': 'Details',
+    'cust.card.viewSlots': 'View Available Slots',
+    'cust.card.viewing': 'Viewing Slots',
+    'cust.card.recurring': 'Weekly Recurring',
+    'cust.loadMore': 'Load More',
+    'cust.splitBtn': 'Split Bill',
+    'cust.toast.slotTaken': 'A slot you selected was just taken — schedule updated live!',
+    'staff.tab.matrix': 'Court Matrix',
+    'staff.tab.bookings': 'Approvals & Bookings',
+    'staff.tab.checkin': 'QR & Gym Check-in',
+    'staff.tab.pos': 'Services POS',
+    'staff.hud.pending': 'Pending Approvals',
+    'staff.hud.inUse': 'Courts In Use',
+    'staff.hud.confirmed': 'Confirmed Today',
+    'staff.hud.revenue': 'Revenue Today',
+    'staff.mx.day': 'Day View',
+    'staff.mx.week': 'Week View',
+    'staff.today': 'Today',
+    'staff.refresh': 'Refresh',
+    'mgr.tab.overview': 'Revenue & Forecast',
+    'mgr.tab.courts': 'Courts, Pricing & Gym',
+    'mgr.tab.services': 'Services & Stock',
+    'mgr.tab.staff': 'Staff & Shift Planner',
+    'mgr.tab.members': 'Gym Members',
+    'mgr.tab.ops': 'Vouchers & Audit Log',
+    'mgr.filter.from': 'From Date',
+    'mgr.filter.to': 'To Date',
+    'mgr.filter.source': 'Revenue Source',
+    'mgr.filter.sport': 'Court Type',
+    'mgr.filter.view': 'Run Report',
+    'mgr.kpi.rev': 'Net Collected Revenue',
+    'mgr.kpi.forecast7d': '7-Day Forecast',
+    'mgr.kpi.bookings': 'Court Bookings',
+    'mgr.kpi.occToday': 'Occupancy Today',
+    'mgr.kpi.members': 'Active Gym Members',
+    'mgr.chart.daily': 'Daily Revenue & 7-Day Forecast',
+    'mgr.chart.donut': 'Revenue Breakdown',
+    'mgr.chart.hm2d': '2D Booking Heatmap: Day of Week × Hour (06h – 21h)',
+    'mgr.shift.title': 'Weekly Shift Planner (Drag & Drop)',
+    'mgr.shift.prev': '← Prev Week',
+    'mgr.shift.curr': 'This Week',
+    'mgr.shift.next': 'Next Week →',
+  },
+};
+
+let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem('sc_lang')) || 'vi';
+if (!DICT[currentLang]) currentLang = 'vi';
+const subscribers = new Set();
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(lang) {
+  if (!DICT[lang] || lang === currentLang) return;
+  currentLang = lang;
+  if (typeof localStorage !== 'undefined') localStorage.setItem('sc_lang', lang);
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  for (const fn of subscribers) {
+    try { fn(lang); } catch { /* ignore */ }
+  }
+}
+
+export function toggleLang() {
+  setLang(currentLang === 'vi' ? 'en' : 'vi');
+  return currentLang;
+}
+
+export function onLangChange(fn) {
+  subscribers.add(fn);
+  return () => subscribers.delete(fn);
+}
+
+export function t(key, fallback = '') {
+  return DICT[currentLang]?.[key] ?? DICT.vi[key] ?? (fallback || key);
+}
